@@ -1,18 +1,39 @@
 ---
-// TEMPORARY out-of-office announcement (July 2–7 trip).
-// To take it down when you're back: delete the import + <AnnouncementBanner />
-// lines in src/pages/index.astro. Nothing else references this component.
+// REUSABLE ANNOUNCEMENT BAR — currently unused. It's kept here as a template for
+// the next time you need to announce something (out of office, holiday hours, a
+// promo, etc.). Nothing imports it right now, so it never renders.
 //
-// Static (non-scrolling) bar on purpose: a moving marquee tiled/flickered on
-// iOS WebKit, so this stays put — centered text that wraps on narrow screens.
-const phone = '+18439014691';
+// To switch it on, add these two lines back to src/pages/index.astro:
+//   import AnnouncementBanner from '../components/AnnouncementBanner.astro';
+//   <AnnouncementBanner dismissKey="announce-<something-unique>">your message</AnnouncementBanner>
+// ...placing the <AnnouncementBanner> just after the skip-link, above <Header />.
+//
+// - Put the message between the tags (plain text, or <strong>/<a> as needed).
+// - Bump `dismissKey` to a NEW value each announcement so visitors who dismissed
+//   a previous one still see the new bar (it's the localStorage key that remembers
+//   a dismissal). If omitted it falls back to a generic key.
+// - Static (non-scrolling) bar on purpose: a moving marquee tiled/flickered on
+//   iOS WebKit, so this stays put — centered text that wraps on narrow screens.
+//
+// Example the site shipped once (July 2–7 out-of-office trip):
+//   <AnnouncementBanner dismissKey="announce-oo-jul-2">
+//     I'll be out of town <strong>July 2–7</strong> and slower to respond than
+//     usual. Expect a call back on the <strong>7th or 8th</strong> — please
+//     <a href="tel:+18439014691">leave a voicemail</a>!
+//   </AnnouncementBanner>
+
+interface Props {
+  /** Unique localStorage key so a new announcement re-shows after an old dismissal. */
+  dismissKey?: string;
+}
+const { dismissKey = 'announce-dismissed' } = Astro.props;
 ---
 
 <!-- Pre-paint hide: if this visitor already dismissed the bar, mark <html> before
      the element renders so it never flashes in. Paired with the global rule below. -->
-<script is:inline>
+<script is:inline define:vars={{ dismissKey }}>
   try {
-    if (localStorage.getItem('announce-dismissed-oo-jul-2') === '1') {
+    if (localStorage.getItem(dismissKey) === '1') {
       document.documentElement.classList.add('announce-dismissed');
     }
   } catch (e) {}
@@ -20,9 +41,7 @@ const phone = '+18439014691';
 
 <aside class="announce" id="announce" aria-label="Announcement">
   <p class="announce-msg">
-    I'll be out of town <strong>July 2–7</strong> and slower to respond than usual.
-    Expect a call back on the <strong>7th or 8th</strong> — please{' '}
-    <a href={`tel:${phone}`}>leave a voicemail</a>!
+    <slot />
   </p>
   <button class="announce-close" id="announce-close" type="button" aria-label="Dismiss announcement">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
@@ -93,10 +112,10 @@ const phone = '+18439014691';
   }
 </style>
 
-<script>
+<script define:vars={{ dismissKey }}>
   const bar = document.getElementById('announce');
   document.getElementById('announce-close')?.addEventListener('click', () => {
     bar?.remove();
-    try { localStorage.setItem('announce-dismissed-oo-jul-2', '1'); } catch (e) {}
+    try { localStorage.setItem(dismissKey, '1'); } catch (e) {}
   });
 </script>
