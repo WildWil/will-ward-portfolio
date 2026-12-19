@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Reviews from '../components/Reviews.astro';
+import Reach from '../components/Reach.astro';
+import Ending from '../components/Ending.astro';
+import { repairs, links } from '../data/site.js';
+const text = 'Hi Will, I need help with my computer.';
+---
+<Base
+  title="Computer repair in Mount Pleasant, SC | Will Ward"
+  description="Computer repair, upgrades and remote help in Mount Pleasant, Dunes West and Park West. Most repairs are $40 to $120, with the price before any work. 843-901-4691."
+  text={text}
+>
+  <section class="first wrap split">
+    <div>
+      <h1>Computer repair <span class="hot">in Mount&nbsp;Pleasant.</span></h1>
+      <p class="lead">Most repairs are $40 to $120. I give you a straight answer on what’s wrong and what it’ll cost before I touch anything.</p>
+      <Reach text={text} />
+    </div>
+    <img class="photo square" src="/img/will-repair-560.webp" srcset="/img/will-repair-560.webp 560w, /img/will-repair-960.webp 960w" sizes="(min-width: 56.25rem) 26rem, 100vw" width="560" height="755" alt="Will at his desk, working inside an opened-up laptop." fetchpriority="high" />
+  </section>
+
+  <section class="part wrap">
+    <h2>Slow computer, a virus, <span class="nb">Wi-Fi</span> or printer trouble.</h2>
+    <p class="lead">Drop your computer off, screen share for remote help, or have me come to you. I’ve covered Dunes&nbsp;West, Park&nbsp;West, and the rest of Mount&nbsp;Pleasant since 2023.</p>
+    <p class="say">Text or call first and we’ll set up a time.</p>
+    <ul class="cols">
+      {repairs.map((r) => (
+        <li>
+          <h3>{r.name}</h3>
+          <p>{r.say}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="part wrap band" id="reviews">
+    <h2>What customers wrote on Google.</h2>
+    <p class="lead">Real 5-star Google reviews from computer repair customers around Mount&nbsp;Pleasant.</p>
+    <a class="more text-link" href={links.google} rel="noopener">More reviews on Google <Arrow out /></a>
+    <Reviews />
+  </section>
+
+  <Ending />
+</Base>

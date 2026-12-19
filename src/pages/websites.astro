@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Reach from '../components/Reach.astro';
+import { tiers, carePlan, steps } from '../data/site.js';
+const text = 'Hi Will, I’d like a website for my business.';
+---
+<Base
+  title="Custom websites in Mount Pleasant, SC from $299 | Will Ward"
+  description="Custom-coded websites for local businesses in Mount Pleasant, SC. Starter $299, Standard $549, Custom from $899. Flat rates, 50% upfront, you own everything."
+  text={text}
+>
+  <section class="first wrap">
+    <h1>Custom websites. <span class="hot own-line">No Wix, no templates.</span></h1>
+    <p class="lead">Flat rates and 50% upfront. You own everything when it’s done: the domain, the files, and the login.</p>
+    <Reach text={text} />
+  </section>
+
+  <section class="part wrap">
+    <h2>What it costs.</h2>
+    <ul class="prices">
+      {tiers.map((t) => (
+        <li class:list={['price-box', { 'price-hot': t.tag }]}>
+          <h3>{t.name}{t.tag && <Fragment>{' '}<span class="tag">{t.tag}</span></Fragment>}</h3>
+          <p class="price-big">{t.price}</p>
+          <p class="price-unit">{t.unit}</p>
+          <p class="price-say">{t.say}</p>
+          <ul class="has">{t.has.map((h) => <li>{h}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+    <p class="addon"><b>{carePlan.name}, <span class="fact">{carePlan.price}</span></b>, {carePlan.unit}. {carePlan.say}</p>
+  </section>
+
+  <section class="part wrap">
+    <h2>Most projects are done within a week.</h2>
+    <ol class="steps">
+      {steps.map((s) => (
+        <li>
+          <h3>{s.name}</h3>
+          <p>{s.say}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="part wrap">
+    <h2>This site is the sample.</h2>
+    <p class="lead">I built the one you’re on the same way I’d build yours: custom-coded, quick to open, and made for phones first.</p>
+  </section>
+
+  <section class="part wrap" id="start">
+    <h2>Tell me what you’re working on.</h2>
+    <p class="lead">I’ll get back to you within a day. No pressure, no sales pitch. Just a straight answer on what I can do for you.</p>
+    <Reach text={text} />
+    <ContactForm business />
+  </section>
+</Base>

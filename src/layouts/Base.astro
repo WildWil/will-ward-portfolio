@@ -1,123 +1,138 @@
 ---
-interface Props {
-  title?: string;
-  description?: string;
-}
-const {
-  title = 'Will Ward | Web Design & Computer Repair in Mount Pleasant, SC',
-  description = "I'm Will Ward, a web designer and computer tech in Mount Pleasant, SC. I build custom business websites from $299 and handle computer repairs and upgrades.",
-} = Astro.props;
-const site = Astro.site ?? 'https://will-ward.com';
-const canonical = new URL(Astro.url.pathname, site);
-const ogImage = new URL('/PFP.jpg', site);
+// The shell every page shares: head, header, footer and the Call / Text bar.
+import '../styles/site.css';
+import { phone, email, sms, links, pages, hello } from '../data/site.js';
 
-const businessSchema = {
+interface Props {
+  title: string;
+  description: string;
+  text?: string; // what the Text button starts the message with
+  person?: boolean; // adds "who Will is" data for search engines (About page)
+  lost?: boolean; // the 404 page: keep it out of Google
+}
+const { title, description, text = hello, person = false, lost = false } = Astro.props;
+
+const site = Astro.site!;
+const at = (path: string) => new URL(path, site).href;
+const here = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const current = (href: string) => (href.replace(/\/+$/, '') === here ? 'page' : undefined);
+
+
+const business = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  '@id': new URL('/#business', site).href,
+  '@id': at('/#business'),
   name: 'Will Ward IT',
   alternateName: 'Will Ward',
-  description:
-    'Custom web design and computer repair for local businesses and residents in Mount Pleasant, SC. Websites from $299, plus repair, upgrades, and remote IT support.',
-  url: site.toString(),
+  description: 'Custom websites for local businesses and computer repair for people in Mount Pleasant, SC. Websites from $299, plus repair, upgrades and remote support.',
+  url: at('/'),
   telephone: '+1-843-901-4691',
-  email: 'warwil533@gmail.com',
-  image: ogImage.href,
-  logo: new URL('/web-app-manifest-512x512.png', site).href,
+  email,
+  image: at('/og.jpg'),
+  logo: at('/web-app-manifest-512x512.png'),
   priceRange: '$$',
   foundingDate: '2023',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Mount Pleasant',
-    addressRegion: 'SC',
-    addressCountry: 'US',
-  },
-  areaServed: [
-    { '@type': 'Place', name: 'Mount Pleasant, SC' },
-    { '@type': 'Place', name: 'Dunes West, SC' },
-    { '@type': 'Place', name: 'Park West, SC' },
-    { '@type': 'Place', name: 'Charleston, SC' },
-  ],
+  founder: { '@type': 'Person', '@id': at('/about/#will'), name: 'Will Ward', url: at('/about/') },
+  address: { '@type': 'PostalAddress', addressLocality: 'Mount Pleasant', addressRegion: 'SC', addressCountry: 'US' },
+  areaServed: ['Mount Pleasant, SC', 'Dunes West, SC', 'Park West, SC', 'Charleston, SC'].map((name) => ({ '@type': 'Place', name })),
   knowsAbout: ['Web Design', 'Web Development', 'Computer Repair', 'Hardware Upgrades', 'Virus Removal', 'Remote IT Support'],
   makesOffer: [
-    {
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: 'Website Design' },
-      priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'USD', price: '299', minPrice: '299' },
-    },
-    {
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: 'Computer Repair & IT Support' },
-    },
+    { '@type': 'Offer', url: at('/websites/'), itemOffered: { '@type': 'Service', name: 'Website Design' }, priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'USD', price: '299', minPrice: '299' } },
+    { '@type': 'Offer', url: at('/computer-help/'), itemOffered: { '@type': 'Service', name: 'Computer Repair & IT Support' } },
   ],
-  sameAs: [
-    'https://www.linkedin.com/in/william-ward-8a24b33a4/',
-    'https://www.instagram.com/will.240sx/',
-    'https://github.com/WildWil',
-    'https://nextdoor.com/profile/01KfmYx2Xg9G9ywT4',
-    'https://share.google/nxhCQB9l7DoTD76EQ',
-  ],
+  sameAs: [links.linkedin, links.instagram, links.github, links.nextdoor, links.google],
+};
+const will = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': at('/about/#will'),
+  name: 'Will Ward',
+  url: at('/about/'),
+  image: at('/img/will-portrait-960.webp'),
+  homeLocation: { '@type': 'Place', name: 'Mount Pleasant, SC' },
+  worksFor: { '@id': at('/#business') },
+  sameAs: [links.hardware, links.garage, links.github, links.linkedin, links.instagram],
 };
 ---
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{title}</title>
   <meta name="description" content={description} />
+  {lost ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={at(Astro.url.pathname)} />}
+  <meta name="theme-color" content="#131110" />
+  <link rel="preload" href="/fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin />
 
-  <!-- Set theme before paint to avoid a flash of the wrong mode -->
-  <script is:inline>
-    (function () {
-      try {
-        // Default to light; only go dark if the visitor explicitly chose it.
-        if (localStorage.getItem('theme') === 'dark') {
-          document.documentElement.classList.add('dark');
-        }
-      } catch (e) {}
-    })();
-  </script>
-  <link rel="canonical" href={canonical} />
-  <!-- Clean Markdown mirror for LLMs / answer engines (see /llms.txt) -->
-  <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version" />
-
-  <!-- Favicons -->
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
   <link rel="shortcut icon" href="/favicon.ico" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="Will Ward" />
   <link rel="manifest" href="/site.webmanifest" />
-  <meta name="theme-color" content="#0369A1" />
+  <link rel="alternate" type="text/markdown" href="/index.md" title="Markdown version" />
 
-  <!-- Open Graph -->
-  <meta property="og:title"       content={title} />
+  <meta property="og:site_name" content="Will Ward" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
-  <meta property="og:type"        content="website" />
-  <meta property="og:url"         content={canonical} />
-  <meta property="og:image"       content={ogImage} />
-  <meta property="og:image:alt"   content="Photo of Will Ward" />
-  <meta name="twitter:card"       content="summary" />
+  <meta property="og:url" content={at(Astro.url.pathname)} />
+  <meta property="og:image" content={at('/og.jpg')} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Will Ward. Websites and computer help in Mount Pleasant, SC." />
+  <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Fonts: preconnect + load early (a <link> starts the request sooner than
-       an @import buried in CSS, which is render-blocking and discovered late) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
-  />
-
-  <title>{title}</title>
-
-  <!-- Local business structured data -->
-  <script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(business)} />
+  {person && <script type="application/ld+json" set:html={JSON.stringify(will)} />}
 </head>
 <body>
-  <slot />
+  <a class="skip" href="#main">Skip to the page</a>
+
+  <header class="top">
+    <div class="top-in wrap">
+      <a class="who" href="/"><img src="/img/will-face.webp" alt="" width="36" height="36" /><span>Will Ward</span></a>
+      <p class="where">Mount Pleasant, SC</p>
+      <nav aria-label="Pages">
+        {pages.map((p) => <a href={p.href} aria-current={current(p.href)}>{p.name}</a>)}
+        <a class="btn" href="/contact/" aria-current={current('/contact/')}>Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <slot />
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+    <p class="foot-say">Will Ward IT. Websites and computer help in Mount&nbsp;Pleasant, Dunes&nbsp;West, and Park&nbsp;West since 2023.</p>
+    <div class="foot-cols">
+      <ul>
+        <li><a href="/">Home</a></li>
+        {pages.map((p) => <li><a href={p.href}>{p.name}</a></li>)}
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <ul class="fact">
+        <li><a href={`tel:${phone.tel}`}>{phone.shown}</a></li>
+        <li><a href={`mailto:${email}`}>{email}</a></li>
+      </ul>
+      <ul>
+        <li><a href={links.google} rel="noopener">Google reviews</a></li>
+        <li><a href={links.linkedin} rel="noopener">LinkedIn</a></li>
+        <li><a href={links.instagram} rel="noopener">Instagram</a></li>
+        <li><a href={links.nextdoor} rel="noopener">Nextdoor</a></li>
+        <li><a href={links.github} rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+    <p class="foot-small">© 2026 Will Ward</p>
+    </div>
+  </footer>
+
+  <section class="bar" aria-label="Call or text">
+    <a class="btn" href={`tel:${phone.tel}`}>Call</a>
+    <a class="btn btn-hot" href={sms(text)}>Text me</a>
+  </section>
 </body>
 </html>
-
-<style is:global>
-  @import '../styles/global.css';
-</style>

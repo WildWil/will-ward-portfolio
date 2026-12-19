@@ -1,21 +1,10 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import react from '@astrojs/react';
-
-import tailwindcss from '@tailwindcss/vite';
-
 export default defineConfig({
-  site: 'https://will-ward.com',
+  // SITE_URL is only set for a local mockup, so share pictures and canonical links point at the copy being looked at.
+  site: process.env.SITE_URL || 'https://will-ward.com',
   compressHTML: true,
-  integrations: [react()],
-
-  vite: {
-    plugins: [tailwindcss()],
-    resolve: {
-      alias: {
-        '@': new URL('./src', import.meta.url).pathname,
-      },
-    },
-  },
+  // One request per page: the stylesheet is small enough to ride along in the HTML.
+  build: { inlineStylesheets: 'always' },
 });

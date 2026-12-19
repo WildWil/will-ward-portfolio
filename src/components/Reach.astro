@@ -1,0 +1,9 @@
+---
+// Text and Call pills inside a page. They only show on a computer: phones have the bar at the bottom.
+import { phone, sms, hello } from '../data/site.js';
+const { text = hello } = Astro.props;
+---
+<div class="btns no-bar-only">
+  <a class="btn btn-hot" href={sms(text)}>Text me</a>
+  <a class="btn" href={`tel:${phone.tel}`}>Call <span class="fact">{phone.shown}</span></a>
+</div>

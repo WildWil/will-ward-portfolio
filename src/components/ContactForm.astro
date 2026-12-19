@@ -1,0 +1,49 @@
+---
+// The note form. It posts to Web3Forms, which emails Will. Works without scripts too (plain form post).
+// `business` adds the box for a business name (the Websites page).
+import { phone } from '../data/site.js';
+const { business = false } = Astro.props;
+---
+<form class="form" action="https://api.web3forms.com/submit" method="POST" data-contact>
+  <input type="hidden" name="access_key" value="7a1f935d-9a7b-4395-9e28-acedf891e6df" />
+  <input type="hidden" name="subject" value="New lead from will-ward.com" />
+  <input type="hidden" name="from_name" value="Will Ward Website" />
+  <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" />
+
+  <div>
+    <label>Your name <input type="text" name="name" autocomplete="name" required /></label>
+    <label>Your email <input type="email" name="email" autocomplete="email" inputmode="email" required /></label>
+    <label><span>Your phone <span class="hint">(if you’d rather get a call or text)</span></span> <input type="tel" name="phone" autocomplete="tel" inputmode="tel" /></label>
+    {business && <label><span>Your business <span class="hint">(if you have one)</span></span> <input type="text" name="business" autocomplete="organization" /></label>}
+  </div>
+  <div class="form-note">
+    <label>What do you need? <textarea name="message" rows="5" required></textarea></label>
+    <button class="btn btn-hot" type="submit">Send it</button>
+    <p class="form-status" role="status" data-fail={`That didn’t send. Text or call me at ${phone.shown} instead.`}></p>
+  </div>
+</form>
+
+<script is:inline>
+  // Send in place so the page doesn't leave. If this script never runs, the form still posts the normal way.
+  document.querySelector('[data-contact]')?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget, status = form.querySelector('.form-status'), button = form.querySelector('button');
+    // an iPhone keeps the keyboard up after Send: leaving the box closes it, so the answer below and the Call / Text bar show
+    form.querySelector('input:focus, textarea:focus')?.blur();
+    button.disabled = true;
+    status.textContent = 'Sending…';
+    try {
+      const reply = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      });
+      if (!reply.ok || !(await reply.json()).success) throw new Error('not sent');
+      form.reset();
+      status.textContent = 'Sent. I’ll get back to you within a day.';
+    } catch {
+      status.textContent = status.dataset.fail;
+    }
+    button.disabled = false;
+  });
+</script>

@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import Reviews from '../components/Reviews.astro';
+import { links, email } from '../data/site.js';
+
+const found = [
+  { name: 'Hardware videos', href: links.hardware },
+  { name: 'Car videos', href: links.garage },
+  { name: 'GitHub', href: links.github },
+  { name: 'LinkedIn', href: links.linkedin },
+  { name: 'Instagram', href: links.instagram },
+];
+---
+<Base
+  title="About Will Ward | Mount Pleasant, SC"
+  description="I'm Will Ward, a high school student in Mount Pleasant, SC. I run a website and computer repair business, make hardware videos and work on a 1989 240SX."
+  text="Hi Will, I saw your website."
+  person
+>
+  <section class="first wrap split">
+    <div>
+      <h1>I’m Will Ward.</h1>
+      <p class="lead">I’m 16 and in high school in Mount&nbsp;Pleasant, South&nbsp;Carolina. I started fixing computers and building websites for people here in 2023.</p>
+      <div class="btns">
+        <a class="btn btn-hot" href={`mailto:${email}`}>Email me</a>
+      </div>
+    </div>
+    <img class="photo" src="/img/will-portrait-560.webp" srcset="/img/will-portrait-560.webp 560w, /img/will-portrait-960.webp 960w" sizes="(min-width: 56.25rem) 26rem, 100vw" width="560" height="755" alt="Will in a white shirt and tie, giving two thumbs up over a bowl of ramen." fetchpriority="high" />
+  </section>
+
+  <section class="part wrap">
+    <h2>What I’ve done so far.</h2>
+    <ul class="rows">
+      <li class="row">
+        <h3 class="row-name">My business</h3>
+        <p class="row-fact">since 2023</p>
+        <p class="row-say">Will Ward IT. I build websites for local businesses and fix computers for people in Mount&nbsp;Pleasant, Dunes&nbsp;West, and Park&nbsp;West.</p>
+      </li>
+      <li class="row">
+        <h3 class="row-name">A YouTube Short</h3>
+        <p class="row-fact">3.4M views</p>
+        <p class="row-say"><a href={links.piShort} rel="noopener">“He Turned an 8GB GPU Into 80GB With a $5 Raspberry&nbsp;Pi”</a>, on my hardware channel. Another creator told the story first. I rewrote it in my own words and recorded it on camera. Views counted on <span class="nb">December 17, 2026.</span></p>
+      </li>
+      <li class="row">
+        <h3 class="row-name">1989 Nissan 240SX</h3>
+        <p class="row-fact">16 min video</p>
+        <p class="row-say">The engine has rod knock, so it came out, transmission and all, to be rebuilt. I filmed the job and made <a href={links.enginePull} rel="noopener">a how-to video</a> for anyone doing the same.</p>
+      </li>
+      <li class="row">
+        <h3 class="row-name">An assistant I text</h3>
+        <p class="row-fact">Telegram + Claude</p>
+        <p class="row-say">I text a bot on Telegram from my phone. Claude, an AI running on my PC at home, does the job and texts back. It only answers me, it asks before it deletes anything, and it can draft an email but never send one.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section class="part wrap band">
+    <h2>What customers wrote on Google.</h2>
+    <a class="more text-link" href={links.google} rel="noopener">More reviews on Google <Arrow out /></a>
+    <Reviews names={['Linda Kaufmann', 'Ben Mueller']} />
+  </section>
+
+  <section class="part wrap">
+    <h2>How I use AI.</h2>
+    <p class="lead">I build with AI coding tools, mostly Claude&nbsp;Code. I decide what gets made, check the result, and send it back until it’s right.</p>
+    <p class="say">Claude wrote the code for the assistant and for the tools that edit my videos. The talking, the filming, and the car work are mine.</p>
+  </section>
+
+  <section class="part wrap">
+    <h2>Where to find me.</h2>
+    <ul class="chips">
+      {found.map((f) => (
+        <li><a class="btn" href={f.href} rel="noopener">{f.name} <Arrow out /></a></li>
+      ))}
+    </ul>
+  </section>
+</Base>

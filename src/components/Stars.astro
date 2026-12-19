@@ -1,0 +1,6 @@
+---
+// five stars as one shape: the same star drawn five times, 20 apart
+const star = 'l2.4 6.4 6.8.3-5.3 4.2 1.8 6.5-5.6-3.8-5.6 3.8 1.8-6.5-5.3-4.2 6.8-.3z';
+const stars = 'M10 1.1' + star + ('m20 0' + star).repeat(4);
+---
+<svg class="stars" viewBox="0 0 100 20" width="80" height="16" role="img" aria-label="5 stars"><path d={stars} /></svg>

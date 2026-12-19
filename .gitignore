@@ -40,3 +40,7 @@ Will Ward IT - Google Search_files/
 .dev.vars*
 !.dev.vars.example
 !.env.example
+
+# local preview builds
+.mockup-build/
+dist-*/

@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import { pages } from '../data/site.js';
+---
+<Base title="Page not found | Will Ward" description="That page isn't here. Start from the home page, or call or text Will at 843-901-4691." lost>
+  <section class="first wrap">
+    <h1>That page isn’t here.</h1>
+    <p class="lead">The link may be old. Every page is right here.</p>
+    <ul class="rows">
+      <li><a class="row" href="/"><span class="row-name">Home</span><Arrow /></a></li>
+      {pages.map((p) => <li><a class="row" href={p.href}><span class="row-name">{p.name}</span><Arrow /></a></li>)}
+      <li><a class="row" href="/contact/"><span class="row-name">Contact</span><Arrow /></a></li>
+    </ul>
+  </section>
+</Base>

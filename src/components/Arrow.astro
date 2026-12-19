@@ -1,0 +1,5 @@
+---
+// The one arrow. `out` tilts it for links that leave the site.
+const { out = false } = Astro.props;
+---
+<svg class:list={['arrow', { out }]} viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>

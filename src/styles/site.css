@@ -1,0 +1,313 @@
+/* will-ward.com, hand-written. The look is described in design-system.md: read that first.
+   Tokens, then base, then the fixed pieces (header, bar, footer), then the row, then the few one-offs. */
+
+/* The headline font is one fixed cut (weight 600, width 80%) and it rides inside the page itself,
+   so a headline never changes shape while the page loads. The other two load as files. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage-600-80.woff2?inline") format("woff2"); font-weight: 600; font-stretch: 80%; font-display: block; }
+@font-face { font-family: "Public Sans"; src: url("/fonts/public-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
+
+:root {
+  --bg: #131110;
+  --raised: #1d1a17;
+  --line: #3b352f;
+  --field: #8c8173;
+  --text: #f4ede2;
+  --soft: #b8ae9f;
+  --hot: #ff6b1f;
+  --on-hot: #131110;
+
+  --display: "Bricolage Grotesque", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --body: "Public Sans", "Helvetica Neue", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --display-width: 80%;
+  --display-weight: 600;
+  --display-track: -0.015em;
+
+  --edge: clamp(1.25rem, 5vw, 3rem);
+  --gap: clamp(3.5rem, 12vw, 7rem);
+  --bar: 4.3125rem; /* 48px button + 10px above and below + the hairline */
+  color-scheme: dark;
+}
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  scroll-padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom, 0px) + 0.75rem); /* keyboard focus never lands under the bar */
+}
+body {
+  margin: 0;
+  padding-bottom: calc(var(--bar) + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.55 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, figure, blockquote { margin: 0; }
+ul { padding: 0; list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+::selection { background: var(--hot); color: var(--on-hot); }
+:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3, .row-name, .who, .tile-name, .price-big, .steps li::before, .quote-big blockquote::before {
+  font-family: var(--display);
+  font-stretch: var(--display-width);
+  font-weight: var(--display-weight);
+  letter-spacing: var(--display-track);
+}
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+h1 { font-size: clamp(2.5rem, 11.5vw, 5.75rem); line-height: 0.98; }
+h2 { font-size: clamp(2rem, 8.5vw, 4rem); line-height: 1; max-width: 24ch; }
+.hot { color: var(--hot); }
+.nb { white-space: nowrap; }
+.own-line { display: block; }
+
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: max(var(--edge), env(safe-area-inset-left, 0px)) max(var(--edge), env(safe-area-inset-right, 0px));
+}
+.lead { max-width: 36rem; font-size: clamp(1.125rem, 4.4vw, 1.375rem); line-height: 1.45; }
+.say { max-width: 36rem; color: var(--soft); }
+.fact { font: 500 1rem/1.4 var(--mono); }
+
+/* links inside sentences */
+p a, .text-link { text-decoration: underline dashed var(--hot) 1.5px; text-underline-offset: 0.25em; }
+
+.skip { position: absolute; left: -999rem; top: 0.5rem; z-index: 20; padding: 0.75rem 1rem; border-radius: 0.5rem; background: var(--text); color: var(--bg); }
+.skip:focus { left: 0.5rem; }
+
+/* ---------- pills ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 3rem; padding: 0.5rem 1.5rem;
+  border: 1.5px solid var(--text); border-radius: 999px;
+  font: 600 1.0625rem/1.1 var(--body); text-align: center; text-decoration: none;
+  color: var(--text); background: none; cursor: pointer;
+}
+.btn-hot { border-color: var(--hot); background: var(--hot); color: var(--on-hot); }
+.btn[disabled] { opacity: 0.6; cursor: default; }
+.btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.no-bar-only { display: none; } /* the bar at the bottom already has Call and Text */
+
+/* ---------- header ---------- */
+.top { border-bottom: 1px solid var(--line); }
+.top-in { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; padding-top: 0.5rem; }
+.who { display: inline-flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; font-size: 1.375rem; line-height: 1; text-decoration: none; justify-self: start; }
+.who img { width: 2.25rem; height: 2.25rem; border-radius: 50%; }
+.where { font: 400 0.9375rem/1.2 var(--mono); color: var(--soft); text-align: right; }
+.top nav { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.25rem; margin-inline: -0.625rem; padding-bottom: 0.25rem; }
+.top nav a:not(.btn) { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding-inline: 0.625rem; color: var(--soft); text-decoration: none; white-space: nowrap; }
+.top nav a[aria-current="page"]:not(.btn) { color: var(--text); text-decoration: underline solid var(--hot) 2px; text-underline-offset: 0.45em; }
+.top nav .btn { display: none; }
+
+/* ---------- the bar stuck to the bottom (phones and tablets) ---------- */
+.bar {
+  position: fixed; inset: auto 0 0 0; z-index: 10;
+  display: grid; grid-template-columns: 1fr 1.9fr; gap: 0.625rem;
+  padding: 0.625rem max(0.75rem, env(safe-area-inset-right, 0px)) calc(0.625rem + env(safe-area-inset-bottom, 0px)) max(0.75rem, env(safe-area-inset-left, 0px));
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+body:has(.form:focus-within) .bar { display: none; } /* while someone types a note the bar would sit on the boxes */
+
+/* ---------- parts of a page ---------- */
+.first { padding-top: clamp(1.5rem, 6vw, 4rem); }
+.first .lead { margin-top: 1.25rem; }
+.part { padding-top: var(--gap); }
+.part h2 + .lead, .part h2 + .say { margin-top: 1rem; }
+.part > .say + .say { margin-top: 0.75rem; }
+.part > .rows + .say, .part > .lead + .say { margin-top: 1rem; }
+.part > .prices + .say, .part > .cols + .say { margin-top: 1.5rem; }
+.rows { margin-top: 1.75rem; border-bottom: 1px solid var(--line); }
+.first .rows { margin-top: clamp(1.5rem, 6vw, 3rem); }
+.more { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; margin-top: 0.75rem; font-weight: 600; }
+.arrow { flex: none; width: 1.5rem; height: 1.5rem; color: var(--hot); }
+.arrow.out { transform: rotate(-45deg); }
+
+/* ---------- the row ---------- */
+.row { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0.375rem 1rem; padding-block: 1.125rem; border-top: 1px solid var(--line); }
+.row-name { font-size: clamp(1.5rem, 6vw, 2.25rem); line-height: 1.05; }
+.row-fact { font: 500 1rem/1.3 var(--mono); text-align: right; overflow-wrap: anywhere; } /* a long handle or email wraps before it pushes the page sideways */
+.row-fact .unit { display: block; font-weight: 400; font-size: 0.9375rem; color: var(--soft); }
+.row-say { grid-column: 1 / -1; max-width: 36rem; color: var(--soft); }
+.tag { display: inline-block; margin-left: 0.3125rem; padding: 0.2rem 0.6rem; border: 1px solid var(--hot); border-radius: 999px; font: 500 1rem/1.2 var(--mono); letter-spacing: 0; color: var(--hot); vertical-align: 0.3em; white-space: nowrap; }
+.has { margin-top: 0.625rem; color: var(--text); }
+.has li { position: relative; padding-left: 1.375rem; }
+.has li + li { margin-top: 0.25rem; }
+.has li::before { content: ""; position: absolute; left: 0; top: 0.8em; width: 0.75rem; border-top: 2px solid var(--hot); }
+
+/* a row that leads somewhere */
+a.row { grid-template-columns: 1fr auto auto; align-items: center; min-height: 4.5rem; text-decoration: none; }
+a.row > .arrow { grid-column: 3; } /* flush right even when the row has no fact (the lost page) */
+
+/* ---------- the other pieces. Rows are for plain lists (About's projects, the lost page), at most one lined list a page.
+   Every page also has one thing that stands out: an orange block, or a raised band. ---------- */
+
+/* tiles: a big block you tap. Home's first screen and Contact. The first one is orange. */
+.tiles { display: grid; gap: 0.75rem; margin-top: clamp(1.5rem, 6vw, 3rem); }
+.tile { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 1rem; min-height: 5.25rem; padding: 0.875rem 1.25rem; border-radius: 1rem; background: var(--raised); text-decoration: none; }
+.tile-name { font-size: clamp(1.75rem, 7vw, 2.5rem); line-height: 1; }
+.tile-fact { grid-column: 1; margin-top: 0.25rem; font: 500 1.0625rem/1.3 var(--mono); color: var(--soft); overflow-wrap: anywhere; }
+.tile .arrow { grid-column: 2; grid-row: 1 / span 2; width: 1.75rem; height: 1.75rem; }
+.tile-hot { background: var(--hot); color: var(--on-hot); }
+.tile-hot .tile-fact, .tile-hot .arrow { color: var(--on-hot); }
+.stars-link { display: inline-flex; flex-wrap: nowrap; align-items: center; gap: 0.25rem 0.75rem; min-height: 2.75rem; margin-top: 1rem; font: 500 1rem/1.3 var(--mono); text-decoration: none; } /* above the tiles: under them it hung under the first one on a computer */
+.stars-link + .tiles { margin-top: 1rem; }
+.stars { flex: none; width: 5rem; height: 1rem; fill: var(--hot); }
+
+/* prices: three blocks with the number huge. Standard is orange. */
+.prices { display: grid; gap: 0.75rem; margin-top: 1.75rem; }
+.price-box { padding: 1.5rem 1.25rem; border-radius: 1rem; background: var(--raised); }
+.price-box h3 { font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.05; }
+.price-big { margin-top: 0.75rem; font-size: clamp(3.25rem, 15vw, 4.5rem); line-height: 0.95; }
+.price-unit { margin-top: 0.25rem; font: 400 1rem/1.3 var(--mono); color: var(--soft); }
+.price-say { margin-top: 1rem; }
+.price-hot { background: var(--hot); color: var(--on-hot); }
+.price-hot .price-unit, .price-hot .has { color: var(--on-hot); }
+.price-hot .tag { border-color: var(--on-hot); color: var(--on-hot); }
+.price-hot .has li::before { border-color: var(--on-hot); }
+.addon { margin-top: 1rem; padding: 1.25rem 1.5rem; border-radius: 1rem; background: var(--raised); color: var(--soft); } /* a strip as wide as the prices, so it reads as part of them, not of the first box */
+.addon b { color: var(--text); }
+
+/* steps: a real order, so the numbers are big and orange */
+.steps { display: grid; gap: 2rem; margin-top: 2rem; padding: 0; list-style: none; counter-reset: step; }
+.steps li { counter-increment: step; }
+.steps li::before { content: counter(step); display: block; margin-bottom: 0.25rem; font-size: clamp(4rem, 18vw, 6rem); line-height: 0.85; color: var(--hot); }
+/* plain columns: services. No box and no line, so the blocks around them stand out. */
+.cols { display: grid; gap: 1.75rem; margin-top: 2rem; }
+.steps h3, .cols h3 { font-size: clamp(1.5rem, 6vw, 2rem); line-height: 1.05; }
+.steps p, .cols p { margin-top: 0.5rem; max-width: 36rem; color: var(--soft); }
+
+/* a band: one part of the page on the raised colour, edge to edge (the reviews) */
+.part.band { margin-top: var(--gap); padding-block: clamp(3rem, 10vw, 5.5rem); background: var(--raised); box-shadow: 0 0 0 100vmax var(--raised); clip-path: inset(0 -100vmax); }
+
+/* reviews: the first one big with a giant quote mark, the rest smaller beside each other */
+.quote-big { margin-top: 1.25rem; }
+.quote-big blockquote { max-width: 46rem; font-size: clamp(1.375rem, 5.8vw, 2.25rem); line-height: 1.3; }
+.quote-big blockquote::before { content: "“"; display: block; height: 0.5em; font-size: 4em; line-height: 1; color: var(--hot); }
+.quote-by { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; margin-top: 1rem; font: 400 1rem/1.3 var(--mono); color: var(--soft); }
+.quotes { display: grid; gap: 2rem; margin-top: 2.75rem; }
+.quotes blockquote { font-size: 1.125rem; line-height: 1.5; }
+.quotes .quote-by { margin-top: 0.625rem; }
+
+/* chips: links in a line, About's "Where to find me" */
+.chips { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.75rem; }
+
+/* ---------- the photo: whole on About, cut square on Computer help, cut wide on Home ---------- */
+.photo { width: 100%; max-width: 26rem; margin-top: 1.75rem; border-radius: 1rem; }
+.photo:first-child { margin: 0 0 1.5rem; } /* Home's last part: on a phone his face comes before the words about him */
+.photo.square { aspect-ratio: 1; object-fit: cover; object-position: 50% 30%; }
+.photo.head { aspect-ratio: 1; object-fit: cover; object-position: 50% 0; } /* Home's last part: his photo from the hair down to the thumbs (the 3:2 cut showed half of it, Will 2026-12-18) */
+
+/* ---------- form ---------- */
+.form, .form > div { display: grid; gap: 1rem; }
+.form { max-width: 36rem; margin-top: 1.75rem; }
+.form label { display: grid; gap: 0.375rem; font-weight: 600; }
+.form .hint { font-weight: 400; color: var(--soft); }
+.form input, .form textarea {
+  width: 100%; min-height: 3rem; padding: 0.75rem 1rem;
+  border: 1.5px solid var(--field); border-radius: 0.75rem;
+  background: var(--raised); color: var(--text); font: 400 1.0625rem/1.4 var(--body);
+}
+.form textarea { min-height: 8rem; resize: vertical; }
+.form input:focus-visible, .form textarea:focus-visible { outline-offset: 1px; border-color: var(--hot); }
+.form .btn { justify-self: start; }
+.form-status:empty { display: none; }
+.form-status { font-weight: 600; }
+
+/* ---------- footer ---------- */
+.foot { margin-top: var(--gap); padding-block: 2rem 1.5rem; border-top: 1px solid var(--line); }
+.foot-say { max-width: 30rem; color: var(--soft); }
+.foot-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 1.5rem; margin-top: 1.25rem; }
+.foot-cols ul:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+.foot a { display: inline-flex; align-items: center; min-width: 2.75rem; min-height: 2.75rem; text-decoration: none; }
+.foot .fact a { font: inherit; }
+.foot-small { margin-top: 1.25rem; font: 400 0.9375rem/1.4 var(--mono); color: var(--soft); }
+
+/* ---------- small phones and sideways phones ---------- */
+@media (max-width: 22rem) {
+  h1 { font-size: 2.25rem; }
+  .where { font-size: 0.875rem; }
+  .top nav { margin-inline: -0.5rem; gap: 0; }
+  .top nav a:not(.btn) { padding-inline: 0.5rem; font-size: 1rem; }
+  .tag { display: table; margin: 0.375rem 0 0; }
+}
+@media (max-height: 30rem) and (orientation: landscape) {
+  h1 { font-size: clamp(2.25rem, 7vw, 3.25rem); }
+  .first { padding-top: 1rem; }
+}
+
+/* ---------- wider than a phone ---------- */
+@media (min-width: 40rem) {
+  .top-in { grid-template-columns: auto auto 1fr; column-gap: 1.25rem; padding-block: 0.75rem; }
+  .where { text-align: left; }
+  .top nav { grid-column: auto; justify-self: end; margin-inline: 0 -0.625rem; padding-bottom: 0; }
+  .foot-cols { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 4rem; }
+  .foot-cols ul:nth-child(2) { grid-column: auto; grid-row: auto; }
+}
+
+/* ---------- computers: no bar, a Contact pill in the header, rows in three columns ---------- */
+@media (min-width: 56.25rem) {
+  html { scroll-padding-bottom: 0; }
+  body { padding-bottom: 0; font-size: 1.125rem; }
+  .bar { display: none; }
+  .btns.no-bar-only { display: flex; }
+  .top nav { margin-inline: 0; gap: 0.5rem; }
+  .top nav .btn { display: inline-flex; min-height: 2.75rem; margin-left: 0.75rem; }
+  .top nav .btn[aria-current="page"] { border-color: var(--hot); } /* "you are here" on Contact, like the orange line under the other three */
+  .row { grid-template-columns: 4fr 6fr 2fr; column-gap: 2rem; padding-block: 1.5rem; }
+  .row-name { grid-column: 1; grid-row: 1; }
+  .row-say { grid-column: 2; grid-row: 1; }
+  .row-name + .row-say { grid-column: 2 / -1; } /* no fact on the right, so the sentence may use that room */
+  .row-fact { grid-column: 3; grid-row: 1; }
+  a.row { grid-template-columns: 4fr 6fr 2fr; min-height: 5.5rem; }
+  a.row .row-fact { grid-column: 2; text-align: left; font-size: 1.375rem; } /* the fact sits next to its name, not a screen away */
+  a.row .arrow { justify-self: end; }
+  .tiles { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+  .tile { min-height: 8rem; padding: 1.5rem 1.75rem; }
+  .prices { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+  .price-box { padding: 2rem 1.75rem; }
+  .steps, .cols { grid-template-columns: repeat(3, 1fr); column-gap: 3rem; }
+  .quotes { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); column-gap: 3rem; row-gap: 2.5rem; }
+  /* 7 + 5 columns: the right 5 hold the photo that goes with the words on the left. A part's lead stays under its heading (Will, 2026-12-18: side by side it was hard to tell what goes where) */
+  .split { display: grid; grid-template-columns: 7fr 5fr; column-gap: 3rem; align-items: start; }
+  .first.split { align-items: center; }
+  /* between 900 and about 1240 wide the left 7 columns are narrow, so headings shrink to keep their line breaks */
+  h2 { font-size: clamp(3rem, 5.2vw, 4rem); }
+  .first.split h1 { font-size: clamp(4rem, 7.4vw, 5.75rem); }
+  .split .photo { max-width: none; margin: 0; grid-column: 2; grid-row: 1; } /* fills its 5 columns, so its left edge is the column the words under it start on */
+  /* the form runs the full width like rows do: the short boxes in the left 7, the message and Send in the right 5 */
+  .form { grid-template-columns: 7fr 5fr; column-gap: 3rem; max-width: none; }
+  .form > .form-note { display: flex; flex-direction: column; }
+  .form-note label { flex: 1; grid-template-rows: auto 1fr; } /* the message box grows to the height of the boxes beside it */
+  .form .btn { align-self: flex-start; }
+  /* the footer sits on the same three columns as a row */
+  .foot-cols { grid-template-columns: 4fr 6fr 2fr; column-gap: 2rem; }
+  .foot-cols ul:last-child { text-align: right; }
+  .foot a { white-space: nowrap; }
+}
+
+/* ---------- mouse only: a thumb has no hover, and on an iPhone a hover colour sticks after a tap ---------- */
+@media (hover: hover) {
+  p a:hover, .text-link:hover { text-decoration-style: solid; }
+  .btn:hover { border-color: var(--hot); }
+  .btn-hot:hover { background: var(--text); border-color: var(--text); }
+  .top nav a:not(.btn):hover { color: var(--text); }
+  a.row:hover .row-name, .foot a:hover { color: var(--hot); }
+}
+
+/* ---------- movement: small, and off when the phone asks ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .arrow, .btn, .row-name { transition: transform 0.2s ease, color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; }
+  a:focus-visible > .arrow:not(.out) { transform: translateX(0.25rem); }
+  .btn:active { transform: scale(0.98); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  a:hover > .arrow:not(.out) { transform: translateX(0.25rem); }
+}

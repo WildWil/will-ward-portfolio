@@ -1,43 +1,35 @@
-# Astro Starter Kit: Minimal
+# will-ward.com
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Will Ward's own site: websites and computer help in Mount Pleasant, SC. Plain Astro pages, hand-written CSS, no framework in the browser.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Read `design-system.md` before changing how anything looks.
 
-## 🚀 Project Structure
+## Where things are
 
-Inside of your Astro project, you'll see the following folders and files:
+| What | Where |
+| :-- | :-- |
+| Every shared fact (phone, prices, times, reviews, links) | `src/data/site.js` |
+| The pages | `src/pages/` (Home, Websites, Computer help, About, Contact, 404) |
+| Header, footer, Call / Text bar, search and share tags | `src/layouts/Base.astro` |
+| All the CSS | `src/styles/site.css` |
+| Fonts, photos, icons, share picture | `public/` |
+| Old addresses that redirect | `public/_redirects` |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+`/index.md` and `/llms.txt` are built from the facts file (`src/pages/index.md.js`, `src/pages/llms.txt.js`).
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Commands
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+| Command | What it does |
+| :-- | :-- |
+| `npm run dev` | Live preview while editing, on localhost:4321 |
+| `npm run build` | Builds the site into `dist/` |
+| `npm run preview` | Builds, then serves `dist/` the way Cloudflare does (redirects and the 404 page work) |
+| `scripts/mockup-build.sh` | Rebuilds `dist/` while a preview server keeps running (a plain build empties `dist/` first and the server then answers 404) |
+| `node scripts/make-pictures.mjs` | Redraws the share picture and every icon size |
+| `node scripts/form-test.mjs <address>` | Tests the note form without sending anything |
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Going live
 
-## 🧞 Commands
+A push to `master` on GitHub goes live by itself: Cloudflare runs `npm run build`, then `npx wrangler deploy`. Work on a branch and only merge when it's checked.
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The checks (34 rules on 15 iPhone sizes) live outside this repo in `~/Desktop/Will's Portfolio/checks/`.

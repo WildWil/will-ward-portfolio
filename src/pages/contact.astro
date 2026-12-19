@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from '../components/Arrow.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { phone, email, sms, hello } from '../data/site.js';
+---
+<Base
+  title="Contact Will Ward | Call or text 843-901-4691"
+  description="Text or call Will Ward at 843-901-4691, or send a note. Websites and computer help in Mount Pleasant, SC. I get back to you within a day."
+>
+  <section class="first wrap">
+    <h1>Text me, call me, or write.</h1>
+    <p class="lead">I’ll get back to you <span class="nb">within a day.</span></p>
+    <div class="tiles">
+      <a class="tile tile-hot" href={sms(hello)}><span class="tile-name">Text</span><span class="tile-fact">{phone.shown}</span><Arrow /></a>
+      <a class="tile" href={`tel:${phone.tel}`}><span class="tile-name">Call</span><span class="tile-fact">{phone.shown}</span><Arrow /></a>
+      <a class="tile" href={`mailto:${email}`}><span class="tile-name">Email</span><span class="tile-fact">{email.split('@')[0]}<wbr />@{email.split('@')[1]}</span><Arrow /></a>
+    </div>
+  </section>
+
+  <section class="part wrap" id="note">
+    <h2>Or send a note.</h2>
+    <ContactForm />
+  </section>
+
+  <section class="part wrap">
+    <h2>Where I work.</h2>
+    <p class="lead">Mount&nbsp;Pleasant, Dunes&nbsp;West, Park&nbsp;West, and the greater Charleston area. For computer help, text or call first and we’ll set up a drop-off, a screen share, or a visit.</p>
+  </section>
+</Base>

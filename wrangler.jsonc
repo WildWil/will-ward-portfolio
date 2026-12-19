@@ -2,6 +2,8 @@
 	"name": "will-ward-portfolio",
 	"compatibility_date": "2026-05-29",
 	"assets": {
-		"directory": "./dist"
+		"directory": "./dist",
+		// A wrong address shows 404.html with a real 404 code.
+		"not_found_handling": "404-page"
 	}
 }

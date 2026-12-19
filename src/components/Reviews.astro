@@ -1,0 +1,25 @@
+---
+// Google reviews: the first one big, the rest smaller beside each other. `names` picks a few; leave it out for all of them.
+// The words are never changed. The big one gets its opening quote mark from the CSS, drawn large.
+import { reviews } from '../data/site.js';
+import Stars from './Stars.astro';
+const { names } = Astro.props;
+const shown = names ? names.map((n: string) => reviews.find((r) => r.name === n)!) : reviews;
+const [top, ...rest] = shown;
+---
+<figure class="quote-big">
+  <blockquote><p>{top.text}”</p></blockquote>
+  <figcaption class="quote-by"><Stars />{top.name}</figcaption>
+</figure>
+{rest.length > 0 && (
+  <ul class="quotes">
+    {rest.map((r) => (
+      <li>
+        <figure>
+          <blockquote><p>“{r.text}”</p></blockquote>
+          <figcaption class="quote-by"><Stars />{r.name}</figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+)}

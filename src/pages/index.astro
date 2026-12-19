@@ -1,49 +1,69 @@
 ---
 import Base from '../layouts/Base.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Pricing from '../components/Pricing.astro';
-import ITServices from '../components/ITServices.astro';
-import Testimonials from '../components/Testimonials.astro';
-import Process from '../components/Process.astro';
-import About from '../components/About.astro';
-import Contact from '../components/Contact.astro';
-import Footer from '../components/Footer.astro';
+import Arrow from '../components/Arrow.astro';
+import Reviews from '../components/Reviews.astro';
+import Reach from '../components/Reach.astro';
+import Ending from '../components/Ending.astro';
+import Stars from '../components/Stars.astro';
+import { tiers, repairs, links } from '../data/site.js';
 ---
-<Base>
-  <a href="#main-content" class="skip-link">Skip to content</a>
-  <Header />
-  <main id="main-content">
-    <Hero />
-    <Pricing />
-    <ITServices />
-    <Testimonials />
-    <Process />
-    <About />
-    <Contact />
-  </main>
-  <Footer />
-</Base>
+<Base
+  title="Will Ward | Websites and computer help in Mount Pleasant, SC"
+  description="I'm Will Ward. I build custom websites for local businesses from $299 and fix computers for people in Mount Pleasant, SC. Call or text 843-901-4691."
+>
+  <section class="first wrap">
+    <h1>I build websites for local businesses <span class="hot">and fix computers for people in Mount&nbsp;Pleasant.</span></h1>
+    <Reach />
+    <a class="stars-link" href={links.google} rel="noopener"><Stars /><span>Google reviews</span><Arrow out /></a>
+    <div class="tiles">
+      <a class="tile tile-hot" href="/websites/"><span class="tile-name">Websites</span><span class="tile-fact">from $299</span><Arrow /></a>
+      <a class="tile" href="/computer-help/"><span class="tile-name">Computer help</span><span class="tile-fact">$40 to $120</span><Arrow /></a>
+    </div>
+  </section>
 
-<style>
-  .skip-link {
-    position: absolute;
-    top: -100%;
-    left: 1rem;
-    background: var(--site-fg);
-    color: #fff;
-    padding: 0.5rem 1rem;
-    border-radius: 0 0 var(--radius-md) var(--radius-md);
-    font-size: 0.875rem;
-    font-weight: 600;
-    z-index: 200;
-    transition: top 150ms;
-  }
-  .skip-link:focus { top: 0; }
-  /* In dark mode --site-fg is near-white, so the default white text would be
-     invisible — pin the skip link to the accent instead. */
-  :global(.dark) .skip-link {
-    background: var(--site-accent);
-    color: var(--primary-foreground);
-  }
-</style>
+  <section class="part wrap">
+    <h2>Every site is <span class="nb">custom-coded.</span> <span class="own-line">No Wix, no templates.</span></h2>
+    <p class="lead">Flat rates and 50% upfront. You own everything when it’s done. Typical site turnaround is 3 to 7 days.</p>
+    <a class="more text-link" href="/websites/">What each price includes <Arrow /></a>
+    <ul class="prices">
+      {tiers.map((t) => (
+        <li class:list={['price-box', { 'price-hot': t.tag }]}>
+          <h3>{t.name}</h3>
+          <p class="price-big">{t.price}</p>
+          <p class="price-say">{t.short}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="part wrap">
+    <h2>Honest computer repair.</h2>
+    <p class="lead">I give you a straight answer on what’s wrong and what it’ll cost before I touch anything. Most repairs are $40 to $120.</p>
+    <a class="more text-link" href="/computer-help/">How computer help works <Arrow /></a>
+    <ul class="cols">
+      {repairs.map((r) => (
+        <li>
+          <h3>{r.name}</h3>
+          <p>{r.short}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="part wrap band">
+    <h2>What computer customers wrote on Google.</h2>
+    <a class="more text-link" href={links.google} rel="noopener">More reviews on Google <Arrow out /></a>
+    <Reviews names={['Linda Kaufmann', 'Robert Baldwin', 'Jacob Watts']} />
+  </section>
+
+  <section class="part wrap split">
+    <img class="photo head" src="/img/will-portrait-560.webp" srcset="/img/will-portrait-560.webp 560w, /img/will-portrait-960.webp 960w" sizes="(min-width: 56.25rem) 26rem, 100vw" width="560" height="755" alt="Will in a white shirt and tie, giving two thumbs up." loading="lazy" />
+    <div>
+      <h2>I’m Will.</h2>
+      <p class="lead">I started fixing computers and building websites here in 2023. I also make videos about computer hardware, and I pulled the engine out of my 1989 240SX.</p>
+      <a class="more text-link" href="/about/">More about me <Arrow /></a>
+    </div>
+  </section>
+
+  <Ending />
+</Base>
