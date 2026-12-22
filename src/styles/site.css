@@ -3,7 +3,7 @@
 
 /* The headline font is one fixed cut (weight 600, width 80%) and it rides inside the page itself,
    so a headline never changes shape while the page loads. The other two load as files. */
-@font-face { font-family: "Bricolage Grotesque"; src: url("../fonts/bricolage-600-80.woff2?inline") format("woff2"); font-weight: 600; font-stretch: 80%; font-display: block; }
+@font-face { font-family: "Libre Franklin"; src: url("../fonts/libre-franklin-800.woff2?inline") format("woff2"); font-weight: 800; font-display: block; }
 @font-face { font-family: "Public Sans"; src: url("/fonts/public-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 400 600; font-display: swap; }
 
@@ -17,11 +17,11 @@
   --hot: #ff6b1f;
   --on-hot: #131110;
 
-  --display: "Bricolage Grotesque", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --display: "Libre Franklin", "Franklin Gothic Medium", Arial, sans-serif;
   --body: "Public Sans", "Helvetica Neue", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
-  --display-width: 80%;
-  --display-weight: 600;
+  --display-width: 100%;
+  --display-weight: 800;
   --display-track: -0.015em;
 
   --edge: clamp(1.25rem, 5vw, 3rem);
@@ -112,6 +112,8 @@ p a, .text-link { text-decoration: underline dashed var(--hot) 1.5px; text-under
   border-top: 1px solid var(--line);
   background: var(--bg);
 }
+/* iPhone browsers (Google app, iOS 26 Safari) keep bottom:0 above their toolbar, so the page showed under the bar once it shrank. Off screen everywhere else. */
+.bar::after { content: ""; position: absolute; inset: 100% 0 auto; height: 8rem; background: inherit; }
 body:has(.form:focus-within) .bar { display: none; } /* while someone types a note the bar would sit on the boxes */
 
 /* ---------- parts of a page ---------- */

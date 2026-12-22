@@ -29,13 +29,13 @@ No gradients, no glows, no shadows, no second accent. Dark only, no light/dark s
 
 | Role | Font | Settings |
 |---|---|---|
-| Headlines, row names, the name in the header | Bricolage Grotesque, one fixed cut | width 80%, weight 600, line height 0.98 to 1.05, letter spacing -0.015em |
+| Headlines, row names, the name in the header | Libre Franklin, one fixed cut | weight 800, line height 0.98 to 1.05, letter spacing -0.015em |
 | Reading text, buttons, form | Public Sans (variable) | 400, 600 for buttons and labels |
 | Facts: prices, phone, town, dates, counts, names under reviews | JetBrains Mono | 400 and 500 |
 
 All three are self-hosted (SIL Open Font License, from Google Fonts).
 
-- The headline font is **inside every page** (`src/fonts/bricolage-600-80.woff2`, 22 KB, pulled in with `?inline` in `site.css`). A headline in a stand-in font wraps onto more lines, so when the real font arrived late the whole page jumped. Now it can't arrive late. Only weight 600 at width 80% exists in that file: a headline in any other weight or width needs a new cut (fonttools `varLib.instancer` on the Google Fonts variable file, `wght=600 wdth=80`).
+- The headline font is **inside every page** (`src/fonts/libre-franklin-800.woff2`, pulled in with `?inline` in `site.css`). A headline in a stand-in font wraps onto more lines, so when the real font arrived late the whole page jumped. Now it can't arrive late. Only weight 800 exists in that file: a headline in any other weight needs a new cut. Changed from Bricolage Grotesque 2026-12-21 (Will: looked too AI).
 - Public Sans and JetBrains Mono are files in `public/fonts/`. Public Sans is preloaded.
 
 Scale (phone to desktop):
