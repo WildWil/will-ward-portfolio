@@ -3,7 +3,4 @@
 User-agent: *
 Allow: /
 
-# AI assistants and answer engines are welcome to read and cite this site
-# (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and the rest).
-
 Sitemap: https://will-ward.com/sitemap.xml
