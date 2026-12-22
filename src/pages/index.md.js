@@ -38,6 +38,12 @@ Most repairs are $40 to $120. I give you a straight answer on what’s wrong and
 
 ${repairs.map((r) => `- ${r.name}. ${r.say}`).join('\n')}
 
+## Marketing
+
+${at('/marketing/')}
+
+I come to your job site, film your work, and run your social media: Instagram, Facebook, Nextdoor, and your Google Business Profile. I write each post for the people reading it. No paid ads. Call or text to talk about it.
+
 ## What customers wrote on Google
 
 Real 5-star Google reviews from computer repair customers around Mount Pleasant. See them on Google: ${links.google}

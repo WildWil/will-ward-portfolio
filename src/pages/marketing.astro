@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Reach from '../components/Reach.astro';
+import { phone, links } from '../data/site.js';
+const text = 'Hi Will, I’d like help with my business’s social media.';
+---
+<Base
+  title="Social media for local businesses in Mount Pleasant | Will Ward"
+  description="I come to your job site in Mount Pleasant, film your work, and run your Instagram, Facebook, Nextdoor, and Google Business Profile for you."
+  text={text}
+>
+  <section class="first wrap split">
+    <div>
+      <h1>I’ll film your work and <span class="hot">run your social media.</span></h1>
+      <p class="lead">I’m local, right here in Mount&nbsp;Pleasant. I come to your job site, take the photos and video, write the posts, and put them up for you.</p>
+      <Reach text={text} />
+    </div>
+    <figure class="phone">
+      <p class="post-who"><span class="post-dot">Y</span><b>yourbusiness</b></p>
+      <img src="/img/job-car.webp" width="800" height="1000" alt="A silver 240SX in a garage with its hood up and a yellow engine hoist in front." fetchpriority="high" />
+      <figcaption>
+        <b>Instagram</b>
+        <p>Hood up, hoist ready. This engine comes out tonight.</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="part wrap">
+    <h2>One visit from me, posts for every app.</h2>
+    <p class="lead">People on Nextdoor don’t talk like people on Instagram. I write each post for who’s reading it, and I make it sound like you. You pick where I post, or I’ll pick what’s best for you.</p>
+    <div class="posts">
+      <figure class="post">
+        <img src="/img/job-engine.webp" width="675" height="844" alt="An engine hanging from a hoist, clutch side facing the camera." loading="lazy" />
+        <figcaption>
+          <b>Facebook</b>
+          <p>She’s out! Rod knock on an ’89 240SX, so it’s getting a full rebuild. Who else has owned one of these?</p>
+        </figcaption>
+      </figure>
+      <figure class="post">
+        <img src="/img/job-filter.webp" width="675" height="844" alt="An oil filter cut open, with shiny metal flakes in its folds." loading="lazy" />
+        <figcaption>
+          <b>Nextdoor</b>
+          <p>Hi neighbors! See the shiny bits in this oil filter? That’s metal from inside the engine. If yours starts knocking, please stop driving it and message me. I’m right down the road.</p>
+        </figcaption>
+      </figure>
+      <figure class="post">
+        <img src="/img/job-bay.webp" width="675" height="844" alt="A clean engine bay with a Nissan 2.4 engine in it." loading="lazy" />
+        <figcaption>
+          <b>Google Business Profile</b>
+          <p>Engine removal and rebuilds in Mount&nbsp;Pleasant. Call to set up a time.</p>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="addon"><b>These are examples, using photos from my own garage.</b> Need a website too? <a href="/websites/">I build those.</a></p>
+  </section>
+
+  <section class="part wrap">
+    <div class="proof">
+      <div>
+        <h2><span class="proof-big">3 million</span> views on one post.</h2>
+        <p class="lead">My posts have gone from 100,000 views to 3&nbsp;million, all organic, with no paid ads. Every platform is different, but I guarantee you’ll get traction.</p>
+        <a class="more text-link" href={links.piShort} rel="noopener">Watch the 3 million one</a>
+      </div>
+      <img src="/img/short-3m.webp" width="640" height="1138" alt="Will talking to the camera in his YouTube Short about an 80 GB graphics card." loading="lazy" />
+    </div>
+  </section>
+
+  <section class="part wrap split">
+    <div>
+      <h2>Text me and I’ll come by.</h2>
+      <p class="lead">Tell me what your business does. I’ll look at what you have online now and tell you what I’d do first.</p>
+      <p class="lead"><a href={`tel:${phone.tel}`}>{phone.shown}</a>, or <a href="/contact/#note">send a note</a>.</p>
+      <Reach text={text} />
+    </div>
+    <img class="photo head" src="/img/will-portrait-560.webp" srcset="/img/will-portrait-560.webp 560w, /img/will-portrait-960.webp 960w" sizes="(min-width: 56.25rem) 26rem, 100vw" width="560" height="755" alt="Will in a white shirt and tie, giving two thumbs up." loading="lazy" />
+  </section>
+</Base>

@@ -11,6 +11,7 @@ export const GET = ({ site }) => {
 
 - [Websites](${at('/websites/')}): Custom-coded business websites. ${tiers.map((t) => `${t.name} ${t.price}`).join(', ')}. 50% upfront, and you own everything when it’s done.
 - [Computer help](${at('/computer-help/')}): Drop-off repair, remote support by screen share, and upgrades, with the price before any work. Six Google reviews.
+- [Marketing](${at('/marketing/')}): I come to your job site, film your work, and run your social media and Google Business Profile. No paid ads.
 - [About](${at('/about/')}): Who Will is and what he has made.
 - [Contact](${at('/contact/')}): Call or text ${phone.shown}, email, or send a note.
 - [Everything as Markdown](${at('/index.md')})

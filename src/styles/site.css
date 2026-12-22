@@ -103,6 +103,11 @@ p a, .text-link { text-decoration: underline dashed var(--hot) 1.5px; text-under
 .top nav a:not(.btn) { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding-inline: 0.625rem; color: var(--soft); text-decoration: none; white-space: nowrap; }
 .top nav a[aria-current="page"]:not(.btn) { color: var(--text); text-decoration: underline solid var(--hot) 2px; text-underline-offset: 0.45em; }
 .top nav .btn { display: none; }
+@media (max-width: 29rem) { /* four page names on one line of a phone */
+  .top nav { gap: 0; justify-content: space-between; margin-inline: 0; }
+  .top nav a:not(.btn) { padding-inline: 0; font-size: clamp(0.9375rem, 4.1vw, 1.0625rem); }
+}
+@media (max-width: 22rem) { .top nav a[href="/about/"] { display: none; } } /* the smallest iPhone has room for three. About is in the footer. */
 
 /* ---------- the bar stuck to the bottom (phones and tablets) ---------- */
 .bar {
@@ -196,6 +201,30 @@ a.row > .arrow { grid-column: 3; } /* flush right even when the row has no fact 
 .quotes blockquote { font-size: 1.125rem; line-height: 1.5; }
 .quotes .quote-by { margin-top: 0.625rem; }
 
+/* posts: a job photo as it would look posted. Cream paper so they read as posts, not as parts of the page. Marketing only. */
+.phone, .post { margin: 0; overflow: hidden; background: var(--text); color: var(--bg); }
+.phone img, .post img { display: block; width: 100%; height: auto; }
+.phone { max-width: 22rem; margin: 2rem auto 0; border: 0.625rem solid var(--line); border-radius: 2.25rem; }
+.post-who { display: flex; align-items: center; gap: 0.625rem; padding: 0.875rem 1rem; }
+.post-dot { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 999px; background: var(--bg); color: var(--text); font-weight: 600; }
+.phone figcaption, .post figcaption { padding: 1rem 1.125rem 1.375rem; }
+.phone figcaption p, .post figcaption p { margin-top: 0.25rem; }
+.posts { display: grid; gap: 1.25rem; margin-top: 2rem; }
+.post { border-radius: 1rem; }
+
+/* proof: the page's one orange block, his Short beside the number */
+.proof { display: grid; gap: 1.75rem; padding: 2rem 1.25rem 0; overflow: hidden; border-radius: 1rem; background: var(--hot); color: var(--on-hot); }
+.proof-big { display: block; font-size: clamp(3.75rem, 18vw, 8rem); line-height: 0.9; }
+.proof .text-link { text-decoration-color: var(--on-hot); }
+.proof img { display: block; width: min(100%, 19rem); height: auto; margin-inline: auto; border-radius: 1.25rem 1.25rem 0 0; }
+
+@media (min-width: 40rem) and (max-width: 56.24rem) { /* a tall window or a sideways phone: picture beside its words, or each post fills the screen */
+  .post { display: grid; grid-template-columns: 2fr 3fr; align-items: center; }
+  .proof { grid-template-columns: 3fr 2fr; align-items: end; }
+  .proof > div { padding-bottom: 2rem; }
+  .proof-big { font-size: 11vw; white-space: nowrap; }
+}
+
 /* chips: links in a line, About's "Where to find me" */
 .chips { display: flex; flex-wrap: wrap; gap: 0.625rem; margin-top: 1.75rem; }
 
@@ -269,6 +298,7 @@ a.row > .arrow { grid-column: 3; } /* flush right even when the row has no fact 
   a.row .arrow { justify-self: end; }
   .tiles { grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
   .tile { min-height: 8rem; padding: 1.5rem 1.75rem; }
+  .services .tile-name { font-size: clamp(1.3rem, 2.4vw, 2.125rem); } /* three across: "Computer help" stays on one line */
   .prices { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
   .price-box { padding: 2rem 1.75rem; }
   .steps, .cols { grid-template-columns: repeat(3, 1fr); column-gap: 3rem; }
@@ -280,6 +310,11 @@ a.row > .arrow { grid-column: 3; } /* flush right even when the row has no fact 
   h2 { font-size: clamp(3rem, 5.2vw, 4rem); }
   .first.split h1 { font-size: clamp(4rem, 7.4vw, 5.75rem); }
   .split .photo { max-width: none; margin: 0; grid-column: 2; grid-row: 1; } /* fills its 5 columns, so its left edge is the column the words under it start on */
+  .first.split .phone { justify-self: center; margin-top: 0; }
+  .posts { grid-template-columns: repeat(3, 1fr); }
+  .proof { grid-template-columns: 7fr 5fr; column-gap: 3rem; align-items: center; padding: 3rem 3rem 0; }
+  .proof > div { padding-bottom: 3rem; }
+  .proof img { width: 21rem; align-self: end; }
   /* the form runs the full width like rows do: the short boxes in the left 7, the message and Send in the right 5 */
   .form { grid-template-columns: 7fr 5fr; column-gap: 3rem; max-width: none; }
   .form > .form-note { display: flex; flex-direction: column; }

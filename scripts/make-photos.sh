@@ -17,4 +17,13 @@ for w in 560 960; do magick "$tmp/p.png" -crop 1865x2515+378+479 +repage -resize
 magick "$FACE" -crop 290x290+76+100 +repage -resize 112x112 -strip -quality 85 "$out/will-face.webp"
 # repair: the sign at the top left is cropped off
 for w in 560 960; do magick "$tmp/r.png" -crop 2802x3778+222+252 +repage -resize ${w}x -strip -quality 68 -define webp:method=6 "$out/will-repair-$w.webp"; done
+# marketing page: his own 240SX job, used as example posts (4:5). The driveway shots stay out: they show the house.
+opt="$HOME/Desktop/Will's Portfolio/page/photo-options"
+job() { magick "$1" -auto-orient "${@:3}" -strip -quality 74 -define webp:method=6 "$out/$2"; }
+job "$opt/2-car-and-hoist.jpg" job-car.webp -gravity south -crop 900x1125+0+0 +repage -resize 800x
+job "$opt/1-engine-out.jpg" job-engine.webp -gravity north -crop 675x844+0+130 +repage
+job "$opt/3-engine-bay.jpg" job-bay.webp -gravity center -crop 720x900+0+0 +repage -resize 675x
+job "$HOME/Desktop/Youtube Videos/240 video/Photos-1-001/files/20261005_140716.jpg" job-filter.webp -gravity center -crop 3000x3750+0+0 +repage -resize 675x
+ffmpeg -v error -y -ss 3.5 -i "$HOME/Videos/Shorts/pico-160gb.mp4" -frames:v 1 "$tmp/s.png" # the 3 million Short
+job "$tmp/s.png" short-3m.webp -resize 640x
 identify "$out"/will-portrait-*.webp "$out"/will-repair-*.webp "$out"/will-face.webp

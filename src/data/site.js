@@ -23,6 +23,7 @@ export const links = {
 export const pages = [
   { href: '/websites/', name: 'Websites' },
   { href: '/computer-help/', name: 'Computer help' },
+  { href: '/marketing/', name: 'Marketing' },
   { href: '/about/', name: 'About' },
 ];
 

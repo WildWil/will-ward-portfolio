@@ -66,11 +66,13 @@ Rules: sentence case everywhere, never all caps. The first headline turns orange
 
 Will, 2026-12-18: "The lines in between stuff is too repetitive for me, nothing really stands out here." Every list used to be the same hairline row (13 of them on 6 pages). Now each kind of thing has its own piece, all in the same colours and fonts, and **every page has one thing that stands out** (an orange block or the raised reviews band). **At most one lined list a page.** Check `not-samey` in `checks/run.sh` fails a page that breaks either rule.
 
-- **Tiles** (`.tiles`, `.tile`): a big raised block you tap, name in the headline font, fact in mono, arrow. The first one is orange (`.tile-hot`). Home's first screen (Websites orange, Computer help) and Contact (Text orange, Call, Email). Two or three across on a computer.
+- **Tiles** (`.tiles`, `.tile`): a big raised block you tap, name in the headline font, fact in mono, arrow. The first one is orange (`.tile-hot`). Home's first screen (Websites orange, Computer help, Marketing) and Contact (Text orange, Call, Email). Two or three across on a computer.
 - **Price blocks** (`.prices`, `.price-box`): the price huge in the headline font. Standard, the "Most popular" one, is orange (`.price-hot`). Home shows the short line, Websites the full list. The Care Plan is one sentence under them (`.addon`), not a fourth block.
 - **Steps** (`.steps`): a real order, so big orange numbers 1 2 3 over each step. Websites only. Three across on a computer.
 - **Columns** (`.cols`): services, a name and a sentence, no box and no line, so the blocks around them stand out. Home and Computer help. Three across on a computer.
 - **The reviews band** (`.part.band`): the reviews part sits on the raised colour edge to edge. The first review is big with a giant orange quote mark (`.quote-big`), the rest smaller beside each other (`.quotes`). `src/components/Reviews.astro`, stars in `Stars.astro`. Home, Computer help, About.
+- **Posts** (`.phone`, `.post`): a job photo shown the way it would look posted, cream paper with the app's name and a caption. Marketing only. The captions are examples and the page says so. No made-up likes, stars or client names.
+- **Proof** (`.proof`): Marketing's one orange block, the view count huge beside a frame of the real Short.
 - **Chips** (`.chips`): pill links in a line. About's "Where to find me".
 - **The row** (`.rows`, `.row`): a big name on the left, a fact in mono on the right, a sentence, a hairline between lines. Only About's "What I've done so far" and the lost page's list of pages.
 
@@ -88,7 +90,7 @@ The note form on a computer uses the same 7 + 5: the one-line boxes (name, email
 
 ## Fixed pieces on every page
 
-- Header: small round photo + "Will Ward" (goes home), "Mount Pleasant, SC" in mono, then Websites, Computer help, About. On a computer a Contact pill sits at the right. The page you are on has an orange line under its name, and on Contact the pill's outline turns orange.
+- Header: small round photo + "Will Ward" (goes home), "Mount Pleasant, SC" in mono, then Websites, Computer help, Marketing, About (the smallest iPhone drops About, it is in the footer). On a computer a Contact pill sits at the right. The page you are on has an orange line under its name, and on Contact the pill's outline turns orange.
 - Bar stuck to the bottom on phones and tablets (under 900px): Call (outline) and Text me (orange, almost twice as wide). It leaves room for the iPhone home line. The text message is prefilled per page.
 - The bar is a named region ("Call or text") and the page has `scroll-padding-bottom` the height of the bar, so a link reached with the Tab key is never hidden under it. Keep both if the bar changes height (`--bar`).
 - The bar never hides by how far the page is scrolled: check `call-anywhere` wants Call or Text one tap away at every spot of every page, because his customers reach him from iPhones. It hides in one case only, while someone is typing in the note form (`body:has(.form:focus-within) .bar`), so it can't sit on the boxes or on Send it. It comes back when the box loses the cursor: Done on the iPhone keyboard, a tap outside the form in Chrome (in Safari's engine a tap on plain page leaves the cursor where it is), or Send it. The form's script takes the cursor out of the box on send, because an iPhone otherwise keeps the keyboard up over the answer ("Sent." or "That didn't send. Text or call me...") and the bar stays away at the one moment the page tells people to text or call. `scripts/form-test.mjs` checks all of this, and `ENGINE=webkit` runs it in Safari's engine inside the Playwright container.
@@ -113,6 +115,7 @@ Every `:hover` rule lives in one `@media (hover: hover)` block near the end of `
 | Computer help | `/computer-help/` | call or text about a computer |
 | About | `/about/` | the link for college applications |
 | Contact | `/contact/` | every way to reach him plus the form |
+| Marketing | `/marketing/` | show what he does (film the job, post it), then text him. Four big sections, each built on a picture. No price. |
 | Lost page | `/404.html` | a way back and the call bar |
 
 ## Notes and decisions
